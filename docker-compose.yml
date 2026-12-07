@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tempus
+      POSTGRES_PASSWORD: tempus
+      POSTGRES_DB: tempus
+    ports:
+      - "5432:5432"
+    volumes:
+      - tempus-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tempus -d tempus"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tempus-db:
